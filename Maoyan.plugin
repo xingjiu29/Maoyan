@@ -8,7 +8,7 @@
 
 [Argument]
 homeBroadcast = switch, true, false, tag=隐藏首页抢票播报站, desc=隐藏首页顶部金刚位下方的「抢票播报站」卡片
-homeDiscountCard = switch, true, false, tag=隐藏首页金刚位爆款周边, desc=隐藏首页顶部金刚位下方的「爆款周边」卡片
+homeDiscountCard = switch, true, false, tag=隐藏首页爆款周边, desc=隐藏首页顶部金刚位下方的「爆款周边」卡片
 homeGoodsFloor = switch, true, false, tag=隐藏首页中部爆款周边楼层, desc=隐藏首页中部「爆款周边」横滑楼层
 homeSightsFloor = switch, false, true, tag=隐藏首页景点门票楼层, desc=隐藏首页中部「景点门票」横滑楼层（默认保留）
 homeMustSeeFloor = switch, false, true, tag=隐藏首页必看演出楼层, desc=隐藏首页中部「必看演出 / 密室玩乐」楼层（默认保留）
