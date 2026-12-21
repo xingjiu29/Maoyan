@@ -1,0 +1,30 @@
+#!name = 猫眼去广告
+#!desc = 去除猫眼开屏/弹窗/首页透屏/信息流/演出及全部分品类页横幅/香港海外站广告等广告，支持自定义隐藏首页金刚位下方抢票播报站与爆款周边、首页底部瀑布流、我的页底部瀑布流及搜索页热词/热搜榜/景点玩乐榜/分类标签
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!icon = 
+#!tag = 去广告
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+homeBroadcast = switch, true, false, tag=隐藏首页抢票播报站, desc=隐藏首页顶部金刚位下方的「抢票播报站」卡片
+homeDiscountCard = switch, true, false, tag=隐藏首页金刚位爆款周边, desc=隐藏首页顶部金刚位下方的「爆款周边」卡片
+homeWaterfall = switch, true, false, tag=隐藏首页底部瀑布流, desc=隐藏国内首页底部的推荐/演出/周边瀑布流与分类栏（保留香港海外站瀑布流，信息流广告仍屏蔽）
+mineWaterfall = switch, true, false, tag=隐藏我的页底部瀑布流, desc=隐藏我的页底部的推荐瀑布流（关闭恢复，广告卡仍屏蔽）
+searchHotWords = switch, true, false, tag=隐藏搜索框热词, desc=隐藏搜索框预设热词与大家都在搜
+searchRanking = switch, true, false, tag=隐藏搜索页热搜榜单, desc=隐藏搜索页同城/全国猫眼热搜榜
+searchBoardSights = switch, true, false, tag=隐藏搜索页景点玩乐榜, desc=隐藏搜索页热门景点与休闲玩乐推荐榜
+searchExtraTabs = switch, true, false, tag=精简搜索结果分类标签, desc=隐藏搜索页景点门票、休闲玩乐、视频、资讯标签
+homeGoodsFloor = switch, false, true, tag=隐藏首页中部爆款周边楼层, desc=可选隐藏首页中部「爆款周边」楼层（默认保留）
+
+[Rule]
+DOMAIN, ad.maoyan.com, REJECT
+DOMAIN, ad.meituan.com, REJECT
+
+[Script]
+http-response ^https?:\/\/api\.maoyan\.com\/(intelligent\/opening-popup\/query|operation\/(v[23]\/queryAd|reservation\/list)|media\/activity\/ad\/.+|avitrade\/gateway\/tag\/popus\/cinemapoint|market\/user\/coupon\/couponReceive|mmdb\/support\/entrance\/(notification|boardSights)|sns\/user\/mine\/tip|sns\/common\/feed\/(channel\/(type|v3\/type|v3\/list|list|recommend)|overseas\/list)|mmdb\/core\/(movie\/hotWords(V2)?|hot\/search\/ranking)|mmdb\/search\/integrated\/tabs(V2)?)\.json script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, argument={homeBroadcast,homeDiscountCard,homeWaterfall,mineWaterfall,searchHotWords,searchRanking,searchBoardSights,searchExtraTabs,homeGoodsFloor}, tag=猫眼核心净化
+http-response ^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, tag=猫眼广告配置净化
+http-response ^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|tx\/yellowStrip\/query)|my\/ianvs\/categoryChannel\/giantFloor) script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, tag=猫眼演出及分品类去横幅广告
+
+[MitM]
+hostname = api.maoyan.com, config.maoyan.com, yanchu.maoyan.com, ad.maoyan.com
